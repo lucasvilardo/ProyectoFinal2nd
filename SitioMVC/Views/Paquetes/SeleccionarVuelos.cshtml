@@ -1,0 +1,15 @@
+﻿@{
+    ViewBag.Title = "Seleccionar Vuelos";
+    Layout = "~/Views/Shared/Layout2.cshtml";
+}
+<h2>Seleccionar Vuelos</h2>
+@if (ViewBag.Mensaje != null)
+{
+    <p style="color:red">@ViewBag.Mensaje</p>
+}
+@using (Html.BeginForm("SeleccionarVuelos", "Paquetes", FormMethod.Post))
+{
+    <p>Vuelo de Ida: @Html.DropDownList("codigoVueloIda", (SelectList)ViewBag.VuelosIda, "-- Seleccione --")</p>
+    <p>Vuelo de Vuelta: @Html.DropDownList("codigoVueloVuelta", (SelectList)ViewBag.VuelosVuelta, "-- Seleccione --")</p>
+    <p><input type="submit" value="Siguiente" /></p>
+}

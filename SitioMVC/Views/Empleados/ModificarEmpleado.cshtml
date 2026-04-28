@@ -1,0 +1,52 @@
+﻿@model EC.Empleado
+
+@{ ViewBag.Title = "ModificarEmpleado";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+
+<h2>Modificar Empleado</h2>
+
+<p>
+    @Html.ActionLink("Volver al listado", "ListadoEmpleados")
+</p>
+
+@if (ViewBag.Mensaje != null)
+{
+<p>@ViewBag.Mensaje</p>}
+
+@using (Html.BeginForm())
+{
+@Html.AntiForgeryToken()
+
+                @Html.HiddenFor(model => model.Usuario)
+
+                                <table>
+
+                                    <tr>
+                                        <td>Usuario:</td>
+                                        <td>
+                                            @Html.DisplayFor(model => model.Usuario)
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Contraseña:</td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.Pass)
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Nombre Completo:</td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.NomCompleto)
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <input type="submit" value="Modificar" />
+                                        </td>
+                                    </tr>
+
+                                </table>}

@@ -1,0 +1,547 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="BDPaquetesModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Alojamiento">
+          <Key>
+            <PropertyRef Name="CodigoInterno" />
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="CodigoInterno" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Codigo" Type="int" Nullable="false" />
+          <Property Name="NroNoches" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Empleado">
+          <Key>
+            <PropertyRef Name="Usuario" />
+          </Key>
+          <Property Name="Usuario" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="Pass" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="NomCompleto" Type="varchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Estado">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="NomEstado" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Pais" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="ActivoEstado" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Hospedaje">
+          <Key>
+            <PropertyRef Name="CodigoInterno" />
+          </Key>
+          <Property Name="CodigoInterno" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Calle" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Localidad" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Tipo" Type="varchar" MaxLength="13" Nullable="false" />
+          <Property Name="Precio" Type="int" Nullable="false" />
+          <Property Name="ActivoHospedaje" Type="bit" Nullable="false" />
+          <Property Name="Codigo" Type="varchar" MaxLength="4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Paquete">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Titulo" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="CantDias" Type="int" Nullable="false" />
+          <Property Name="Precio1" Type="int" Nullable="false" />
+          <Property Name="Precio2" Type="int" Nullable="false" />
+          <Property Name="Precio3" Type="int" Nullable="false" />
+          <Property Name="Usuario" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="CodigoVueloIda" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="CodigoVueloVuelta" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="CodigoEstado" Type="varchar" MaxLength="4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Vuelo">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="FyHPar" Type="datetime" Nullable="false" />
+          <Property Name="FyHLleg" Type="datetime" Nullable="false" />
+          <Property Name="PrecioIndi" Type="int" Nullable="false" />
+          <Property Name="ActivoVuelo" Type="bit" Nullable="false" />
+          <Property Name="CodigoPartida" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="CodigoLlegada" Type="varchar" MaxLength="4" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Alojamien__Codig__6A30C649">
+          <End Role="Hospedaje" Type="Self.Hospedaje" Multiplicity="1" />
+          <End Role="Alojamiento" Type="Self.Alojamiento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hospedaje">
+              <PropertyRef Name="CodigoInterno" />
+            </Principal>
+            <Dependent Role="Alojamiento">
+              <PropertyRef Name="CodigoInterno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Alojamien__Codig__6B24EA82">
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="1" />
+          <End Role="Alojamiento" Type="Self.Alojamiento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Paquete">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Alojamiento">
+              <PropertyRef Name="Codigo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Hospedaje__Codig__5DCAEF64">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Hospedaje" Type="Self.Hospedaje" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Hospedaje">
+              <PropertyRef Name="Codigo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Paquete__CodigoE__6754599E">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Paquete">
+              <PropertyRef Name="CodigoEstado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Paquete__CodigoV__656C112C">
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vuelo">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Paquete">
+              <PropertyRef Name="CodigoVueloIda" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Paquete__CodigoV__66603565">
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vuelo">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Paquete">
+              <PropertyRef Name="CodigoVueloVuelta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Paquete__Usuario__6477ECF3">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleado">
+              <PropertyRef Name="Usuario" />
+            </Principal>
+            <Dependent Role="Paquete">
+              <PropertyRef Name="Usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Vuelo__CodigoLle__5535A963">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Vuelo">
+              <PropertyRef Name="CodigoLlegada" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Vuelo__CodigoPar__5441852A">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Vuelo">
+              <PropertyRef Name="CodigoPartida" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BDPaquetesModelStoreContainer">
+          <EntitySet Name="Alojamiento" EntityType="Self.Alojamiento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Empleado" EntityType="Self.Empleado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Estado" EntityType="Self.Estado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Hospedaje" EntityType="Self.Hospedaje" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Paquete" EntityType="Self.Paquete" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vuelo" EntityType="Self.Vuelo" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Alojamien__Codig__6A30C649" Association="Self.FK__Alojamien__Codig__6A30C649">
+            <End Role="Hospedaje" EntitySet="Hospedaje" />
+            <End Role="Alojamiento" EntitySet="Alojamiento" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Alojamien__Codig__6B24EA82" Association="Self.FK__Alojamien__Codig__6B24EA82">
+            <End Role="Paquete" EntitySet="Paquete" />
+            <End Role="Alojamiento" EntitySet="Alojamiento" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Hospedaje__Codig__5DCAEF64" Association="Self.FK__Hospedaje__Codig__5DCAEF64">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Hospedaje" EntitySet="Hospedaje" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__CodigoE__6754599E" Association="Self.FK__Paquete__CodigoE__6754599E">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__CodigoV__656C112C" Association="Self.FK__Paquete__CodigoV__656C112C">
+            <End Role="Vuelo" EntitySet="Vuelo" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__CodigoV__66603565" Association="Self.FK__Paquete__CodigoV__66603565">
+            <End Role="Vuelo" EntitySet="Vuelo" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__Usuario__6477ECF3" Association="Self.FK__Paquete__Usuario__6477ECF3">
+            <End Role="Empleado" EntitySet="Empleado" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vuelo__CodigoLle__5535A963" Association="Self.FK__Vuelo__CodigoLle__5535A963">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Vuelo" EntitySet="Vuelo" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vuelo__CodigoPar__5441852A" Association="Self.FK__Vuelo__CodigoPar__5441852A">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Vuelo" EntitySet="Vuelo" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BDPaquetesModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Alojamiento">
+          <Key>
+            <PropertyRef Name="CodigoInterno" />
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="CodigoInterno" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Codigo" Type="Int32" Nullable="false" />
+          <Property Name="NroNoches" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Hospedaje" Relationship="Self.FK__Alojamien__Codig__6A30C649" FromRole="Alojamiento" ToRole="Hospedaje" />
+        </EntityType>
+        <EntityType Name="Empleado">
+          <Key>
+            <PropertyRef Name="Usuario" />
+          </Key>
+          <Property Name="Usuario" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Pass" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NomCompleto" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Estado">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NomEstado" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Pais" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ActivoEstado" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Hospedaje">
+          <Key>
+            <PropertyRef Name="CodigoInterno" />
+          </Key>
+          <Property Name="CodigoInterno" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Calle" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Localidad" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Tipo" Type="String" MaxLength="13" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Precio" Type="Int32" Nullable="false" />
+          <Property Name="ActivoHospedaje" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Estado" Relationship="Self.FK__Hospedaje__Codig__5DCAEF64" FromRole="Hospedaje" ToRole="Estado" />
+        </EntityType>
+        <EntityType Name="Paquete">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Titulo" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="60" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CantDias" Type="Int32" Nullable="false" />
+          <Property Name="Precio1" Type="Int32" Nullable="false" />
+          <Property Name="Precio2" Type="Int32" Nullable="false" />
+          <Property Name="Precio3" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Alojamiento" Relationship="Self.FK__Alojamien__Codig__6B24EA82" FromRole="Paquete" ToRole="Alojamiento" />
+          <NavigationProperty Name="Empleado" Relationship="Self.FK__Paquete__Usuario__6477ECF3" FromRole="Paquete" ToRole="Empleado" />
+          <NavigationProperty Name="Estado" Relationship="Self.FK__Paquete__CodigoE__6754599E" FromRole="Paquete" ToRole="Estado" />
+          <NavigationProperty Name="Vuelo" Relationship="Self.FK__Paquete__CodigoV__656C112C" FromRole="Paquete" ToRole="Vuelo" />
+          <NavigationProperty Name="Vuelo1" Relationship="Self.FK__Paquete__CodigoV__66603565" FromRole="Paquete" ToRole="Vuelo" />
+        </EntityType>
+        <EntityType Name="Vuelo">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FyHPar" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FyHLleg" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PrecioIndi" Type="Int32" Nullable="false" />
+          <Property Name="ActivoVuelo" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Estado" Relationship="Self.FK__Vuelo__CodigoLle__5535A963" FromRole="Vuelo" ToRole="Estado" />
+          <NavigationProperty Name="Estado1" Relationship="Self.FK__Vuelo__CodigoPar__5441852A" FromRole="Vuelo" ToRole="Estado" />
+        </EntityType>
+        <Association Name="FK__Alojamien__Codig__6A30C649">
+          <End Role="Hospedaje" Type="Self.Hospedaje" Multiplicity="1" />
+          <End Role="Alojamiento" Type="Self.Alojamiento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hospedaje">
+              <PropertyRef Name="CodigoInterno" />
+            </Principal>
+            <Dependent Role="Alojamiento">
+              <PropertyRef Name="CodigoInterno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Alojamien__Codig__6B24EA82">
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="1" />
+          <End Role="Alojamiento" Type="Self.Alojamiento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Paquete">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Alojamiento">
+              <PropertyRef Name="Codigo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Paquete__Usuario__6477ECF3">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Hospedaje__Codig__5DCAEF64">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Hospedaje" Type="Self.Hospedaje" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Paquete__CodigoE__6754599E">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Vuelo__CodigoLle__5535A963">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Vuelo__CodigoPar__5441852A">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Paquete__CodigoV__656C112C">
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Paquete__CodigoV__66603565">
+          <End Role="Vuelo" Type="Self.Vuelo" Multiplicity="1" />
+          <End Role="Paquete" Type="Self.Paquete" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="BDPaquetesEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Alojamiento" EntityType="Self.Alojamiento" />
+          <EntitySet Name="Empleado" EntityType="Self.Empleado" />
+          <EntitySet Name="Estado" EntityType="Self.Estado" />
+          <EntitySet Name="Hospedaje" EntityType="Self.Hospedaje" />
+          <EntitySet Name="Paquete" EntityType="Self.Paquete" />
+          <EntitySet Name="Vuelo" EntityType="Self.Vuelo" />
+          <AssociationSet Name="FK__Alojamien__Codig__6A30C649" Association="Self.FK__Alojamien__Codig__6A30C649">
+            <End Role="Hospedaje" EntitySet="Hospedaje" />
+            <End Role="Alojamiento" EntitySet="Alojamiento" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Alojamien__Codig__6B24EA82" Association="Self.FK__Alojamien__Codig__6B24EA82">
+            <End Role="Paquete" EntitySet="Paquete" />
+            <End Role="Alojamiento" EntitySet="Alojamiento" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__Usuario__6477ECF3" Association="Self.FK__Paquete__Usuario__6477ECF3">
+            <End Role="Empleado" EntitySet="Empleado" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Hospedaje__Codig__5DCAEF64" Association="Self.FK__Hospedaje__Codig__5DCAEF64">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Hospedaje" EntitySet="Hospedaje" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__CodigoE__6754599E" Association="Self.FK__Paquete__CodigoE__6754599E">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vuelo__CodigoLle__5535A963" Association="Self.FK__Vuelo__CodigoLle__5535A963">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Vuelo" EntitySet="Vuelo" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vuelo__CodigoPar__5441852A" Association="Self.FK__Vuelo__CodigoPar__5441852A">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="Vuelo" EntitySet="Vuelo" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__CodigoV__656C112C" Association="Self.FK__Paquete__CodigoV__656C112C">
+            <End Role="Vuelo" EntitySet="Vuelo" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Paquete__CodigoV__66603565" Association="Self.FK__Paquete__CodigoV__66603565">
+            <End Role="Vuelo" EntitySet="Vuelo" />
+            <End Role="Paquete" EntitySet="Paquete" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BDPaquetesModelStoreContainer" CdmEntityContainer="BDPaquetesEntities">
+          <EntitySetMapping Name="Alojamiento">
+            <EntityTypeMapping TypeName="BDPaquetesModel.Alojamiento">
+              <MappingFragment StoreEntitySet="Alojamiento">
+                <ScalarProperty Name="CodigoInterno" ColumnName="CodigoInterno" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="NroNoches" ColumnName="NroNoches" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Empleado">
+            <EntityTypeMapping TypeName="BDPaquetesModel.Empleado">
+              <MappingFragment StoreEntitySet="Empleado">
+                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+                <ScalarProperty Name="Pass" ColumnName="Pass" />
+                <ScalarProperty Name="NomCompleto" ColumnName="NomCompleto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Estado">
+            <EntityTypeMapping TypeName="BDPaquetesModel.Estado">
+              <MappingFragment StoreEntitySet="Estado">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="NomEstado" ColumnName="NomEstado" />
+                <ScalarProperty Name="Pais" ColumnName="Pais" />
+                <ScalarProperty Name="ActivoEstado" ColumnName="ActivoEstado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Hospedaje">
+            <EntityTypeMapping TypeName="BDPaquetesModel.Hospedaje">
+              <MappingFragment StoreEntitySet="Hospedaje">
+                <ScalarProperty Name="CodigoInterno" ColumnName="CodigoInterno" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Calle" ColumnName="Calle" />
+                <ScalarProperty Name="Localidad" ColumnName="Localidad" />
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="ActivoHospedaje" ColumnName="ActivoHospedaje" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Paquete">
+            <EntityTypeMapping TypeName="BDPaquetesModel.Paquete">
+              <MappingFragment StoreEntitySet="Paquete">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Titulo" ColumnName="Titulo" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="CantDias" ColumnName="CantDias" />
+                <ScalarProperty Name="Precio1" ColumnName="Precio1" />
+                <ScalarProperty Name="Precio2" ColumnName="Precio2" />
+                <ScalarProperty Name="Precio3" ColumnName="Precio3" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vuelo">
+            <EntityTypeMapping TypeName="BDPaquetesModel.Vuelo">
+              <MappingFragment StoreEntitySet="Vuelo">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="FyHPar" ColumnName="FyHPar" />
+                <ScalarProperty Name="FyHLleg" ColumnName="FyHLleg" />
+                <ScalarProperty Name="PrecioIndi" ColumnName="PrecioIndi" />
+                <ScalarProperty Name="ActivoVuelo" ColumnName="ActivoVuelo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="FK__Paquete__Usuario__6477ECF3" TypeName="BDPaquetesModel.FK__Paquete__Usuario__6477ECF3" StoreEntitySet="Paquete">
+            <EndProperty Name="Empleado">
+              <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+            </EndProperty>
+            <EndProperty Name="Paquete">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Hospedaje__Codig__5DCAEF64" TypeName="BDPaquetesModel.FK__Hospedaje__Codig__5DCAEF64" StoreEntitySet="Hospedaje">
+            <EndProperty Name="Estado">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+            <EndProperty Name="Hospedaje">
+              <ScalarProperty Name="CodigoInterno" ColumnName="CodigoInterno" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Paquete__CodigoE__6754599E" TypeName="BDPaquetesModel.FK__Paquete__CodigoE__6754599E" StoreEntitySet="Paquete">
+            <EndProperty Name="Estado">
+              <ScalarProperty Name="Codigo" ColumnName="CodigoEstado" />
+            </EndProperty>
+            <EndProperty Name="Paquete">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Vuelo__CodigoLle__5535A963" TypeName="BDPaquetesModel.FK__Vuelo__CodigoLle__5535A963" StoreEntitySet="Vuelo">
+            <EndProperty Name="Estado">
+              <ScalarProperty Name="Codigo" ColumnName="CodigoLlegada" />
+            </EndProperty>
+            <EndProperty Name="Vuelo">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Vuelo__CodigoPar__5441852A" TypeName="BDPaquetesModel.FK__Vuelo__CodigoPar__5441852A" StoreEntitySet="Vuelo">
+            <EndProperty Name="Estado">
+              <ScalarProperty Name="Codigo" ColumnName="CodigoPartida" />
+            </EndProperty>
+            <EndProperty Name="Vuelo">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Paquete__CodigoV__656C112C" TypeName="BDPaquetesModel.FK__Paquete__CodigoV__656C112C" StoreEntitySet="Paquete">
+            <EndProperty Name="Vuelo">
+              <ScalarProperty Name="Codigo" ColumnName="CodigoVueloIda" />
+            </EndProperty>
+            <EndProperty Name="Paquete">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Paquete__CodigoV__66603565" TypeName="BDPaquetesModel.FK__Paquete__CodigoV__66603565" StoreEntitySet="Paquete">
+            <EndProperty Name="Vuelo">
+              <ScalarProperty Name="Codigo" ColumnName="CodigoVueloVuelta" />
+            </EndProperty>
+            <EndProperty Name="Paquete">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="false" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

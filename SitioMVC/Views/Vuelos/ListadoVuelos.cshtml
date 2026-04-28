@@ -1,0 +1,58 @@
+﻿@model List<EC.Vuelo>
+
+@{
+    ViewBag.Title = "Listado de Vuelos";
+    Layout = "~/Views/Shared/Layout2.cshtml";
+}
+
+<h2>Listado de Vuelos</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+<p style="color:red">@ViewBag.Mensaje</p>}
+
+
+@using (Html.BeginForm("ListadoVuelos", "Vuelos", FormMethod.Post))
+{
+<p>
+    Buscar Vuelo por Código:
+    @Html.TextBox("codigoBuscar")
+    <input type="submit" value="Buscar" />
+</p>}
+
+<p>
+    @Html.ActionLink("Alta de Vuelo", "AltaVuelo", "Vuelos")
+</p>
+
+<table border="1" class="table">
+    <tr>
+        <th>Código</th>
+        <th>Fecha/Hora Partida</th>
+        <th>Estado Partida</th>
+        <th>Fecha/Hora Llegada</th>
+        <th>Estado Llegada</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var v in Model)
+    {
+<tr>
+    <td>@v.Codigo</td>
+    <td>@v.FyhPar</td>
+    <td>@v.UnEstPartida.NomEstado</td>
+    <td>@v.FyhLleg</td>
+    <td>@v.UnEstLlegada.NomEstado</td>
+    <td>@v.PrecioIndi</td>
+
+    <td>
+        @Html.ActionLink("Modificar", "ModificarVuelo", new { codigo = v.Codigo }) |
+        @using (Html.BeginForm("BajaVuelo", "Vuelos", FormMethod.Post))
+        {
+    @Html.Hidden("codigo", v.Codigo)
+                        <input type="submit" value="Eliminar" onclick="return confirm('¿Confirma la eliminación del vuelo?')" />}
+    </td>
+</tr>
+}
+
+</table>

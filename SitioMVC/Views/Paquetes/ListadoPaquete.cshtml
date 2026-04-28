@@ -1,0 +1,36 @@
+﻿@model List<EC.Paquete>
+@{ ViewBag.Title = "Listado de Paquetes";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+
+<h2>Listado de Paquetes</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+<p style="color:red">@ViewBag.Mensaje</p>}
+
+@using (Html.BeginForm("ListadoPaquete", "Paquetes", FormMethod.Post))
+{
+<p>
+    Filtrar por Estado:
+    @Html.TextBox("estadoBuscar")
+    <input type="submit" value="Buscar" />
+</p>}
+
+<table border="1" class="table">
+    <tr>
+        <th>Código</th>
+        <th>Título</th>
+        <th>Estado</th>
+        <th>Cantidad de Días</th>
+        <th>Detalle</th>
+    </tr>
+    @foreach (var paq in Model)
+    {
+<tr>
+    <td>@paq.Codigo</td>
+    <td>@paq.Titulo</td>
+    <td>@paq.UnEst.NomEstado</td>
+    <td>@paq.CantDias</td>
+    <td>@Html.ActionLink("Ver Detalle", "DetallePaquete", "Paquetes", new { id = paq.Codigo }, null)</td>
+</tr>}
+</table>

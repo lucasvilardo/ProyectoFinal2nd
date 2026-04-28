@@ -1,0 +1,33 @@
+﻿@model EC.Estado
+
+@{ ViewBag.Title = "AltaEstado";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+
+<h2>Alta de Estado</h2>
+
+<p style="color:red">
+    @ViewBag.Mensaje
+</p>
+
+@using (Html.BeginForm())
+{
+<div>
+    <b>Código:</b><br />
+    @Html.TextBoxFor(model => model.Codigo)
+</div>
+
+<div>
+    <b>Nombre del Estado:</b><br />
+    @Html.TextBoxFor(model => model.NomEstado)
+ </div>
+
+   <div>
+       <b>País:</b><br />
+          @Html.TextBoxFor(model => model.Pais)
+ </div>
+
+    <br />
+
+       <input type="submit" value="Alta Estado" />
+
+         @Html.ActionLink("Volver al listado", "ListadoEstados")}

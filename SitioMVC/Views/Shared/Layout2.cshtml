@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <script src="~/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+
+  
+
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                @Html.ActionLink("Alta Paquete", "AltaPaquete", "Paquetes", null, new { @class = "navbar-brand" })
+            </div>
+
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+
+                    <li>@Html.ActionLink("Mantenimiento Empleados", "ListadoEmpleados", "Empleados")</li>
+                    <li>@Html.ActionLink("CRUD de Estados", "ListadoEstados", "Estados")</li>
+                    <li>@Html.ActionLink("CRUD de Vuelos", "ListadoVuelos", "Vuelos")</li>
+                    <li>@Html.ActionLink("CRUD de Hospedaje", "ListadoHospedajes", "Hospedajes")</li>
+                    <li>@Html.ActionLink("Listado Hospedajes", "ListaHospedajes", "Hospedajes")</li>
+                    <li>@Html.ActionLink("Listado Paquetes", "ListadoPaquete", "Paquetes")</li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+
+            <p>&copy; @DateTime.Now.Year</p>
+
+
+        </footer>
+    </div>
+</body>
+</html>

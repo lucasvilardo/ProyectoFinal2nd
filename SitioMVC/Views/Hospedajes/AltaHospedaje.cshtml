@@ -1,0 +1,28 @@
+﻿@model EC.Hospedaje
+@{
+    ViewBag.Title = "Alta de Hospedaje";
+    Layout = "~/Views/Shared/Layout2.cshtml";
+}
+
+<h2>Alta de Hospedaje</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+@using (Html.BeginForm("AltaHospedaje", "Hospedajes", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <p>Código Interno: @Html.TextBoxFor(m => m.CodigoInterno, new { maxlength = "10" })</p>
+    <p>Nombre: @Html.TextBoxFor(m => m.Nombre, new { maxlength = "30" })</p>
+    <p>Calle: @Html.TextBoxFor(m => m.Calle, new { maxlength = "30" })</p>
+    <p>Localidad: @Html.TextBoxFor(m => m.Localidad, new { maxlength = "30" })</p>
+    <p>Tipo: @Html.DropDownList("Tipo", (IEnumerable<SelectListItem>)ViewBag.ListaTipos, "-- Seleccione --")</p>
+    <p>Precio por Noche: @Html.TextBoxFor(m => m.Precio)</p>
+    <p>Estado: @Html.DropDownList("codigoEstado", (IEnumerable<SelectListItem>)ViewBag.ListaEstados, "-- Seleccione --")</p>
+    <p>
+        <input type="submit" value="Dar de Alta" />
+        @Html.ActionLink("Cancelar", "ListadoHospedajes", "Hospedajes")
+    </p>
+}

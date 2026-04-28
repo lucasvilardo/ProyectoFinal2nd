@@ -1,0 +1,38 @@
+﻿@model List<EC.Hospedaje>
+@{ ViewBag.Title = "Listado de Hospedajes";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+
+<h2>Listado de Hospedajes</h2>
+
+@if (ViewBag.Error != null)
+{
+<p style="color:red">@ViewBag.Error</p>}
+
+@using (Html.BeginForm("ListadoHospedajes", "Hospedajes", FormMethod.Post))
+{
+<p>
+    Buscar por Nombre:
+    @Html.TextBox("nombreBuscar")
+    <input type="submit" value="Buscar" />
+</p>}
+
+<table border="1" class="table">
+    <tr>
+        <th>Código Interno</th>
+        <th>Nombre</th>
+        <th>Estado</th>
+        <th>Tipo</th>
+        <th>Precio por Noche</th>
+        <th>Paquetes</th>
+    </tr>
+    @foreach (var hos in Model)
+    {
+<tr>
+    <td>@hos.CodigoInterno</td>
+    <td>@hos.Nombre</td>
+    <td>@hos.UnEst.Codigo</td>
+    <td>@hos.Tipo</td>
+    <td>@hos.Precio</td>
+    <td>@Html.ActionLink("Ver Paquetes", "PaquetesXHospedaje", "Paquetes", new { id = hos.CodigoInterno }, null)</td>
+</tr>}
+</table>

@@ -1,0 +1,59 @@
+﻿@model EC.Paquete
+@{ ViewBag.Title = "Detalle de Paquete";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+
+<h2>Detalle del Paquete</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+<p style="color:red">@ViewBag.Mensaje</p>}
+
+<h3>Datos del Paquete</h3>
+<p>Código: @Model.Codigo</p>
+<p>Título: @Model.Titulo</p>
+<p>Descripción: @Model.Descripcion</p>
+<p>Estado destino: @Model.UnEst.NomEstado</p>
+<p>Cantidad de Días: @Model.CantDias</p>
+<p>Precio 1 persona: @Model.Precio1</p>
+<p>Precio 2 personas: @Model.Precio2</p>
+<p>Precio 3 personas: @Model.Precio3</p>
+
+<h3>Vuelo de Ida</h3>
+<p>Código: @Model.UnVueloIda.Codigo</p>
+<p>Fecha/Hora Partida: @Model.UnVueloIda.FyhPar</p>
+<p>Estado Partida: @Model.UnVueloIda.UnEstPartida.NomEstado</p>
+<p>Fecha/Hora Llegada: @Model.UnVueloIda.FyhLleg</p>
+<p>Estado Llegada: @Model.UnVueloIda.UnEstLlegada.NomEstado</p>
+<p>Precio: @Model.UnVueloIda.PrecioIndi</p>
+
+<h3>Vuelo de Vuelta</h3>
+<p>Código: @Model.UnVueloVuelta.Codigo</p>
+<p>Fecha/Hora Partida: @Model.UnVueloVuelta.FyhPar</p>
+<p>Estado Partida: @Model.UnVueloVuelta.UnEstPartida.NomEstado</p>
+<p>Fecha/Hora Llegada: @Model.UnVueloVuelta.FyhLleg</p>
+<p>Estado Llegada: @Model.UnVueloVuelta.UnEstLlegada.NomEstado</p>
+<p>Precio: @Model.UnVueloVuelta.PrecioIndi</p>
+
+<h3>Hospedajes</h3>
+<table border="1" class="table">
+    <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Localidad</th>
+        <th>Precio por Noche</th>
+        <th>Nro. Noches</th>
+    </tr>
+    @foreach (var aloj in Model.ListaAlojamientos)
+    {
+<tr>
+    <td>@aloj.UnHospe.CodigoInterno</td>
+    <td>@aloj.UnHospe.Nombre</td>
+    <td>@aloj.UnHospe.Tipo</td>
+    <td>@aloj.UnHospe.Localidad</td>
+    <td>@aloj.UnHospe.Precio</td>
+    <td>@aloj.NroNoches</td>
+</tr>}
+</table>
+
+<p>@Html.ActionLink("Volver al Listado", "ListadoPaquete", "Paquetes", null, null)</p>

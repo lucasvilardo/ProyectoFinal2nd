@@ -1,0 +1,55 @@
+﻿@model List<EC.Estado>
+
+@{
+    ViewBag.Title = "ListadoEstados";
+    Layout = "~/Views/Shared/Layout2.cshtml";
+}
+
+<h2>Listado de Estados</h2>
+
+<p>
+    @Html.ActionLink("Crear nuevo Estado", "AltaEstado", null, new { @class = "btn btn-primary" })
+</p>
+
+@if (ViewBag.Mensaje != null)
+{
+    <p style="color:red">@ViewBag.Mensaje</p>
+}
+
+@using (Html.BeginForm())
+{
+    <div>
+        Filtrar por nombre:
+        @Html.TextBox("nombre")
+        <input type="submit" value="Buscar" />
+        @Html.ActionLink("Mostrar todos", "ListadoEstados")
+    </div>
+}
+
+<br />
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+        <th>Código</th>
+        <th>Nombre Estado</th>
+        <th>País</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var est in Model)
+    {
+        <tr>
+            <td>@est.Codigo</td>
+            <td>@est.NomEstado</td>
+            <td>@est.Pais</td>
+
+            <td>
+                @Html.ActionLink("Modificar", "ModificarEstado", new { codigo = est.Codigo }) |
+                @Html.ActionLink("Baja", "BajaEstado", new { codigo = est.Codigo },
+                    new { onclick = "return confirm('¿Seguro que desea eliminar este estado?');" })
+            </td>
+        </tr>
+    }
+
+</table>

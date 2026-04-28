@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="626eb5cd3a01411693cca68b4baea6d9" Name="Diagram1" ZoomLevel="105">
+        <EntityTypeShape EntityType="BDPaquetesModel.Alojamiento" Width="1.5" PointX="13.5" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPaquetesModel.Empleado" Width="1.5" PointX="15.5" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPaquetesModel.Estado" Width="1.5" PointX="7.75" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPaquetesModel.Hospedaje" Width="1.5" PointX="11.125" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPaquetesModel.Paquete" Width="1.5" PointX="10.125" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPaquetesModel.Vuelo" Width="1.5" PointX="4.75" PointY="4.875" IsExpanded="true" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Alojamien__Codig__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Alojamien__Codig__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Paquete__Usuario__6477ECF3" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Hospedaje__Codig__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Paquete__CodigoE__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Vuelo__CodigoLle__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Vuelo__CodigoPar__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Paquete__CodigoV__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPaquetesModel.FK__Paquete__CodigoV__66603565" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

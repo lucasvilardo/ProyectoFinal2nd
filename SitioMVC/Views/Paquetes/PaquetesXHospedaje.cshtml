@@ -1,0 +1,39 @@
+﻿@model List<EC.Paquete>
+@{ ViewBag.Title = "Paquetes del Hospedaje";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+
+<h2>Paquetes asociados al Hospedaje: @ViewBag.CodigoHospedaje</h2>
+
+@if (ViewBag.Error != null)
+{
+<p style="color:red">@ViewBag.Error</p>}
+
+@if (Model != null && Model.Count > 0)
+{
+<table border="1" class="table">
+    <tr>
+        <th>Código</th>
+        <th>Título</th>
+        <th>Fecha de Partida</th>
+        <th>Cantidad de Días</th>
+        <th>Precio 1 persona</th>
+        <th>Precio 2 personas</th>
+        <th>Precio 3 personas</th>
+    </tr>
+    @foreach (var paq in Model)
+    {
+<tr>
+    <td>@paq.Codigo</td>
+    <td>@paq.Titulo</td>
+    <td>@paq.UnVueloIda.FyhPar</td>
+    <td>@paq.CantDias</td>
+    <td>@paq.Precio1</td>
+    <td>@paq.Precio2</td>
+    <td>@paq.Precio3</td>
+</tr>}
+</table> }
+            else
+            {
+<p>No hay paquetes asociados a este hospedaje.</p>}
+
+<p>@Html.ActionLink("Volver al Listado", "ListaHospedajes", "Hospedajes")</p>

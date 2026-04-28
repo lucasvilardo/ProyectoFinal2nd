@@ -1,0 +1,36 @@
+﻿@model List<EC.Empleado>
+@{ ViewBag.Title = "Listado de Empleados";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+
+<h2>Listado de Empleados</h2>
+@ViewBag.Mensaje
+
+@Html.ActionLink("Agregar Empleado", "AltaEmpleado", "Empleados")
+<br />
+<br />
+
+@using (Html.BeginForm("BuscarEmpleado", "Empleados", FormMethod.Post))
+{
+<label>Buscar por Usuario:</label>
+                <input type="text" name="usu" />
+                                <input type="submit" value="Buscar" />
+}
+
+<br />
+<table border="1">
+    <tr>
+        <th>Usuario</th>
+        <th>Nombre Completo</th>
+        <th>Acciones</th>
+    </tr>
+    @foreach (var emp in Model)
+    {
+<tr>
+    <td>@emp.Usuario</td>
+    <td>@emp.NomCompleto</td>
+    <td>
+        @Html.ActionLink("Modificar", "ModificarEmpleado", "Empleados", new { usu = emp.Usuario }, null)
+    </td>
+</tr>
+}
+</table>

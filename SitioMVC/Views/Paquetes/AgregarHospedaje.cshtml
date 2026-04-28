@@ -1,0 +1,39 @@
+﻿@{
+    ViewBag.Title = "Agregar Hospedaje";
+    Layout = "~/Views/Shared/Layout2.cshtml";
+}
+<h2>Agregar Hospedaje</h2>
+@if (ViewBag.Mensaje != null)
+{
+    <p style="color:red">@ViewBag.Mensaje</p>
+}
+@using (Html.BeginForm("AgregarHospedaje", "Paquetes", FormMethod.Post))
+{
+    <p>Hospedaje: @Html.DropDownList("codigoHospedaje", (SelectList)ViewBag.ListaHospedajes, "-- Seleccione --")</p>
+    <p>Nro. Noches: <input type="number" name="nroNoches" min="1" value="1" /></p>
+    <p><input type="submit" value="Agregar Hospedaje" /></p>
+}
+
+<h3>Hospedajes agregados:</h3>
+@if (((List<EC.Alojamiento>)ViewBag.ListaAlojamientos).Count > 0)
+{
+    <table border="1" class="table">
+        <tr>
+            <th>Hospedaje</th>
+            <th>Nro. Noches</th>
+        </tr>
+        @foreach (var aloj in (List<EC.Alojamiento>)ViewBag.ListaAlojamientos)
+        {
+            <tr>
+                <td>@aloj.UnHospe.Nombre</td>
+                <td>@aloj.NroNoches</td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>Aún no hay hospedajes agregados.</p>
+}
+
+<p>@Html.ActionLink("Guardar Paquete", "GuardarPaquete", "Paquetes", null, null)</p>

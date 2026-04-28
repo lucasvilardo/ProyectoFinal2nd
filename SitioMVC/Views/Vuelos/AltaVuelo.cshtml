@@ -1,0 +1,59 @@
+﻿@model EC.Vuelo
+
+@{
+    ViewBag.Title = "Alta de Vuelos";
+    Layout = "~/Views/Shared/Layout2.cshtml";
+}
+
+<h2>Alta de Vuelo</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+<p style="color:red">@ViewBag.Mensaje</p>}
+
+@using (Html.BeginForm())
+{
+<table>
+
+    <tr>
+        <td>Código</td>
+        <td>@Html.TextBoxFor(x => x.Codigo)</td>
+    </tr>
+
+    <tr>
+        <td>Fecha/Hora Partida</td>
+        <td>
+            @Html.TextBoxFor(x => x.FyhPar, new { type = "datetime-local" })
+        </td>
+    </tr>
+
+    <tr>
+        <td>Estado Partida</td>
+        <td>@Html.DropDownList("codPartida", (SelectList)ViewBag.Estados)</td>
+    </tr>
+
+    <tr>
+        <td>Fecha/Hora Llegada</td>
+        <td>
+            @Html.TextBoxFor(x => x.FyhLleg, new { type = "datetime-local" })
+        </td>
+    </tr>
+
+    <tr>
+        <td>Estado Llegada</td>
+        <td>@Html.DropDownList("codLlegada", (SelectList)ViewBag.Estados)</td>
+    </tr>
+
+    <tr>
+        <td>Precio</td>
+        <td>@Html.TextBoxFor(x => x.PrecioIndi)</td>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td>
+            <input type="submit" value="Crear Vuelo" />
+        </td>
+    </tr>
+
+</table>}

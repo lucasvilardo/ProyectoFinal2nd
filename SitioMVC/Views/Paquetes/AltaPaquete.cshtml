@@ -1,0 +1,12 @@
+﻿@{ ViewBag.Title = "Alta de Paquete";
+                Layout = "~/Views/Shared/Layout2.cshtml"; }
+<h2>Alta de Paquete</h2>
+@if (ViewBag.Mensaje != null)
+{
+<p style="color:red">@ViewBag.Mensaje</p>}
+@using (Html.BeginForm("AltaPaquete", "Paquetes", FormMethod.Post))
+{
+<p>Título: <input type="text" name="titulo" maxlength="30" /></p>
+                <p>Descripción: <input type="text" name="descripcion" maxlength="60" /></p>
+                                <p>Estado destino: @Html.DropDownList("codigoEstado", (SelectList)ViewBag.ListaEstados, "-- Seleccione --")</p>
+                                                <p><input type="submit" value="Siguiente" /></p>}

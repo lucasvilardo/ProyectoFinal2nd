@@ -1,0 +1,7 @@
+﻿@{
+    ViewBag.Title = "Error";
+    Layout = "~/Views/Shared/Layout2.cshtml";
+}
+<h2>Error al dar de alta el Paquete</h2>
+<p style="color:red">@ViewBag.Mensaje</p>
+<p>@Html.ActionLink("Volver al Alta", "AltaPaquete", "Paquetes", null, null)</p>
